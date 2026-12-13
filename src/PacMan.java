@@ -4,7 +4,8 @@ import java.util.HashSet;
 import  java.util.Random;
 import javax.swing.*;
 
-public class PacMan extends JPanel {
+public class PacMan extends JPanel implements ActionListener, KeyListener{
+
 
     class Block {
         int x;
@@ -76,9 +77,14 @@ public class PacMan extends JPanel {
 
     Block pacman;
 
+    Timer gameLoop;
+
     PacMan() {
         setPreferredSize(new Dimension(boardWidth, boardHeight));
         setBackground(Color.black);
+
+        addKeyListener(this);
+        setFocusable(true);
 
         wallImage = new ImageIcon(getClass().getResource("./wall.png")).getImage();
         blueGhostImage = new ImageIcon(getClass().getResource("./blueGhost.png")).getImage();
@@ -92,6 +98,8 @@ public class PacMan extends JPanel {
         packmanRightImage = new ImageIcon(getClass().getResource("./pacmanRight.png")).getImage();
 
         loadMap();
+        gameLoop = new Timer(50, this);
+        gameLoop.start();
     }
 
 
@@ -160,4 +168,26 @@ public class PacMan extends JPanel {
             graphics.fillRect(food.x, food.y, food.width, food.height);
         }
     }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        repaint();
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        System.out.println("Key event: " + e.getKeyCode());
+    }
+
+
 }
