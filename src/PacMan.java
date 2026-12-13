@@ -27,7 +27,7 @@ public class PacMan extends JPanel {
         }
     }
 
-    private int rowCount = 21;
+    private int rowCount = 19;
     private int columnCount = 19;
     private int tileSize = 32;
     private int boardWidth = rowCount * tileSize;
@@ -136,6 +136,28 @@ public class PacMan extends JPanel {
                     foods.add(food);
                 }
             }
+        }
+    }
+
+    public void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        draw(graphics);
+    }
+
+    public void draw(Graphics graphics) {
+        graphics.drawImage(pacman.image, pacman.x, pacman.y,pacman.width, pacman.height, null);
+
+        for (Block ghost : ghosts) {
+            graphics.drawImage(ghost.image, ghost.x, ghost.y, ghost.width, ghost.height, null);
+        }
+
+        for (Block wall : walls) {
+            graphics.drawImage(wall.image, wall.x, wall.y, wall.width, wall.height, null);
+        }
+
+        graphics.setColor(Color.WHITE);
+        for(Block food: foods) {
+            graphics.fillRect(food.x, food.y, food.width, food.height);
         }
     }
 }
