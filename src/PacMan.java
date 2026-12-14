@@ -17,6 +17,10 @@ public class PacMan extends JPanel implements ActionListener, KeyListener{
         int startX;
         int startY;
 
+        char direction = 'U';
+        int velocityY = 0;
+        int velocityX = 0;
+
         Block(Image image, int x, int y, int width, int height) {
             this.image = image;
             this.height = height;
@@ -25,6 +29,30 @@ public class PacMan extends JPanel implements ActionListener, KeyListener{
             this.y = y;
             this.startX = x;
             this.startY = y;
+        }
+
+        void updateDirection(char direction){
+            this.direction = direction;
+            updateVelocity();
+        }
+
+        void updateVelocity(){
+            if (this.direction == 'U'){
+                this.velocityX = 0;
+                this.velocityY = -tileSize / 4;
+            }
+            else if (this.direction == 'D') {
+                this.velocityX = 0;
+                this.velocityY = tileSize / 4;
+            }
+            else if (this.direction == 'R') {
+                this.velocityY = 0;
+                this.velocityX = tileSize / 4;
+            }
+            else  if (this.direction == 'L') {
+                this.velocityY = 0;
+                this.velocityX = -tileSize / 4;
+            }
         }
     }
 
@@ -169,8 +197,14 @@ public class PacMan extends JPanel implements ActionListener, KeyListener{
         }
     }
 
+    public  void move() {
+        pacman.x += pacman.velocityX;
+        pacman.y += pacman.velocityY;
+    }
+
     @Override
     public void actionPerformed(ActionEvent e) {
+        move();
         repaint();
     }
 
@@ -186,7 +220,18 @@ public class PacMan extends JPanel implements ActionListener, KeyListener{
 
     @Override
     public void keyReleased(KeyEvent e) {
-        System.out.println("Key event: " + e.getKeyCode());
+        if (e.getKeyCode() == KeyEvent.VK_UP) {
+            pacman.updateDirection('U');
+        }
+        else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
+            pacman.updateDirection('D');
+        }
+        else if (e.getKeyCode() == KeyEvent.VK_RIGHT){
+            pacman.updateDirection('R');
+        }
+        else if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+            pacman.updateDirection('L');
+        }
     }
 
 
