@@ -110,9 +110,7 @@ public class PacMan extends JPanel implements ActionListener, KeyListener{
             "X  X     P     X  X",
             "XX X X XXXXX X X XX",
             "X    X   X   X    X",
-            "X XXXXXX X XXXXXX X",
-            "X                 X",
-            "XXXXXXXXXXXXXXXXXXX"
+            "XXXXXXXXXXXXXXXXXXX",
     };
 
     HashSet<Block> walls;
